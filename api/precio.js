@@ -5,8 +5,8 @@ const MONEDAS = {
   ES: 'EUR', PT: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', IE: 'EUR'
 };
 // A Hotmart cobra acima do câmbio comercial (impostos e taxa de conversão).
-// Fatores medidos no checkout em 21/11/2026 (preço Hotmart ÷ câmbio comercial).
-const FATOR_HOTMART = { BRL: 1.1105, MXN: 1.2376, COP: 1.0983, PEN: 1.0842, CLP: 1.2713, ARS: 1.2653, EUR: 1.1477 };
+// Fatores medidos no checkout em 09/12/2026 (preço Hotmart ÷ câmbio comercial do dia).
+const FATOR_HOTMART = { BRL: 1.1007, MXN: 1.2318, COP: 1.0521, PEN: 1.0766, CLP: 1.2549, ARS: 1.1861, EUR: 1.3275 };
 let cache = { t: 0, rates: null };
 
 module.exports = async (req, res) => {
