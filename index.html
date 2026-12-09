@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Palabra con Poder — la app gratis de Salmos y oraciones</title>
-<meta name="description" content="El salmo exacto para lo que estás viviendo hoy. Los Salmos explicados versículo por versículo, oraciones para cada momento y un plan de 15 minutos al día con Dios. Gratis.">
+<title>Palabra con Poder — Oraciones y Salmos para cubrir a tu familia</title>
+<meta name="description" content="Oraciones y Salmos para cubrir a tu familia y encontrar paz: tus hijos, tu hogar, las noches sin dormir y la madrugada. App gratis, con letra grande y audio.">
 <meta name="theme-color" content="#1D2A3B">
 <link rel="icon" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon-v2.png">
-<meta property="og:title" content="Palabra con Poder: la app gratis de Salmos y oraciones">
-<meta property="og:description" content="El salmo exacto para lo que estás viviendo hoy. Gratis.">
+<meta property="og:title" content="Palabra con Poder: Oraciones y Salmos para cubrir a tu familia">
+<meta property="og:description" content="Ora por tus hijos, por tu casa y por tu descanso, con la Palabra explicada y en voz alta. Gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,44px);lin
 
 /* situaciones */
 .sits{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.sits li{font-family:var(--serif);font-size:20px;background:var(--mist);border-radius:999px;padding:12px 20px;display:flex;align-items:center;gap:10px}
+.sits li{font-family:var(--serif);font-size:20px;background:var(--paper);box-shadow:0 1px 0 rgba(16,23,31,.04);border-radius:999px;padding:12px 20px;display:flex;align-items:center;gap:10px}
 .sits li i{width:9px;height:9px;border-radius:50%;background:var(--lamp);flex:none}
 
 /* steps */
@@ -100,6 +100,57 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,44px);lin
 .ticks svg{flex:none;color:var(--olive);margin-top:2px}
 .note{font-size:16px;color:var(--ink2);margin:16px 0 0}
 
+/* dores */
+.quotes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.quotes li{background:var(--mist);border-radius:22px;padding:26px 28px 26px 58px;position:relative}
+.quotes li::before{content:"“";position:absolute;left:20px;top:10px;font-family:var(--serif);font-size:64px;line-height:1;color:var(--lamp)}
+.quotes li.wide{grid-column:1/-1}
+.quotes blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:var(--ink)}
+.bridge{font-family:var(--serif);font-size:22px;line-height:1.5;max-width:46ch;margin:40px 0 0;color:var(--ink)}
+
+/* momentos */
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.m{background:var(--mist);border-radius:24px;padding:28px 28px 30px;display:flex;flex-direction:column}
+.m .when{font-size:14px;font-weight:700;color:var(--lampdeep);margin-bottom:10px}
+.m h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margin:0 0 10px}
+.m p{margin:0;color:var(--ink2);font-size:17px}
+.m.night{background:var(--ink);color:#F3F5F8}
+.m.night .when{color:var(--lamp);font-size:15px;letter-spacing:.02em}
+.m.night .when b{font-family:var(--serif);font-size:30px;font-weight:500;color:#fff}
+.m.night p{color:#C9D1DC}
+.m.ps91 blockquote{margin:0 0 12px;font-family:var(--serif);font-size:21px;line-height:1.45;border-left:3px solid var(--lamp);padding-left:14px}
+.m.ps91 cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;font-weight:600;color:var(--ink3);margin-top:6px}
+.m.wide{grid-column:1/-1}
+
+/* plano */
+.plangrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.ticks.light li{border-top-color:rgba(255,255,255,.14);color:#F3F5F8}
+.ticks.light svg{color:var(--lamp)}
+.pricecard{background:var(--paper);color:var(--ink);border-radius:28px;padding:34px 32px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.pricecard .pk{font-size:15px;font-weight:700;color:var(--lampdeep)}
+.pricecard .pv{font-family:var(--serif);font-size:48px;line-height:1.1;margin:6px 0 4px}
+.pricecard .pv small{font-family:var(--sans);font-size:18px;font-weight:600;color:var(--ink2)}
+.pricecard .local{margin:0 0 2px;font-weight:600;font-size:17px}
+.pricecard .pn{margin:0 0 22px;font-size:15px;color:var(--ink3)}
+.pricecard .cta{width:100%}
+.pricecard .pg{font-size:15px;color:var(--ink2);margin:16px 0 10px}
+.pricecard .act{font-size:15px;font-weight:600;color:var(--lampdeep)}
+
+/* objeções */
+.ogrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.o{border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.o h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.25;margin:0 0 8px}
+.o p{margin:0;color:var(--ink2);font-size:17px}
+.o.key{background:var(--mist);border-color:transparent}
+.o.key p b{color:var(--ink)}
+.ways{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ways li{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:600}
+.ways svg{color:var(--lampdeep);flex:none}
+
+.keep{color:var(--ink);font-weight:600}
+.finalbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.final .ghost{color:#F3F5F8;font-weight:600;padding:16px 20px;border-radius:16px;border:1.5px solid rgba(255,255,255,.35);text-decoration:none}
+
 /* faq */
 .faq{max-width:760px}
 .faq details{border-top:1px solid var(--line);padding:4px 0}
@@ -129,7 +180,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .stagephone{scroll-margin-top:40px}
   section.band{padding:64px 0}
   .steps{grid-template-columns:1fr}
-  .sample,.free{grid-template-columns:1fr;gap:32px}
+  .sample,.free,.plangrid{grid-template-columns:1fr;gap:32px}
+  .quotes,.mgrid,.ogrid{grid-template-columns:1fr}
+  .quotes blockquote{font-size:19px}
+  .bridge{font-size:20px}
+  .pricecard{padding:28px 24px}
   .top a.small{display:none}
   .sticky{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;background:rgba(238,241,245,.96);border-top:1px solid var(--line);z-index:20;transform:translateY(110%);transition:transform .25s}
   .sticky.on{transform:none}
@@ -156,17 +211,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#inicio"><img src="app/icons/icon-192-v2.png" alt="" width="30" height="30">Palabra con Poder</a>
-    <a class="small" href="app/">Abrir la app</a>
+    <a class="small" href="app/">Abrir la app gratis</a>
   </header>
 
   <main id="inicio">
   <section class="hero">
     <div>
-      <h1>El salmo exacto para lo que estás viviendo hoy</h1>
-      <p class="lead">Una app gratis con los Salmos explicados versículo por versículo, oraciones para cada momento y 15 minutos al día con Dios.</p>
+      <h1>Oraciones y Salmos para cubrir a tu familia y encontrar paz</h1>
+      <p class="lead">Palabra con Poder es una app gratis con Salmos explicados versículo por versículo y oraciones para cada momento: tus hijos, tu hogar, las noches sin dormir y la madrugada. Letra grande, audio y sin necesidad de internet.</p>
       <a class="cta" href="app/" data-cta>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>
-        Descargar la app gratis
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        Abrir la app gratis
       </a>
       <ul class="facts">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Android y iPhone</li>
@@ -184,15 +239,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </main>
 </div>
 
-<section class="band paper">
+<section class="band paper pains" aria-labelledby="t-pains">
+  <div class="wrap">
+    <h2 id="t-pains">¿Te sientes así?</h2>
+    <p class="intro">Palabras de quienes oran cada día.</p>
+    <ul class="quotes">
+      <li><blockquote>“mis hijos están bajo el amparo del altísimo”</blockquote></li>
+      <li><blockquote>“Ayúdame padre santo para sanar este insomnio que me está matando”</blockquote></li>
+      <li><blockquote>“se que me escuchas aunque yo no lo sienta”</blockquote></li>
+      <li><blockquote>“ayudame a cancelar esas deudas que están acabando con mi paz. No me dejes sola señor”</blockquote></li>
+      <li class="wide"><blockquote>“La madrugada me ha despertado y con dudas, pero la oración de ahorita me dió seguridad y fuerza”</blockquote></li>
+    </ul>
+    <p class="bridge">Si alguna de estas palabras se parece a lo que sientes, no estás sola. Muchas madres y abuelas abren la Palabra cada día para orar por sus hijos, por su casa y por su propia paz.</p>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <h2>Abres la app, eliges lo que sientes, y la Palabra te responde</h2>
     <p class="intro">No tienes que saber dónde buscar. La app te lleva a los salmos y oraciones que hablan de tu momento.</p>
     <ul class="sits">
+      <li><i></i>Oro por mis hijos</li>
+      <li><i></i>Oro por mi familia</li>
       <li><i></i>Siento ansiedad o miedo</li>
       <li><i></i>Necesito paz</li>
-      <li><i></i>Oro por mi familia</li>
-      <li><i></i>Oro por mis hijos</li>
+      <li><i></i>Me despierto de madrugada</li>
       <li><i></i>Mi matrimonio</li>
       <li><i></i>Trabajo y provisión</li>
       <li><i></i>Tengo que tomar una decisión</li>
@@ -203,14 +274,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<section class="band paper moments" aria-labelledby="t-moments">
+  <div class="wrap">
+    <h2 id="t-moments">Elige lo que estás viviendo y ora con la Palabra</h2>
+    <p class="intro">No tienes que saber dónde buscar. La app te lleva al Salmo y a la oración de tu momento.</p>
+    <div class="mgrid">
+      <article class="m">
+        <span class="when">Tus hijos y tu casa</span>
+        <h3>Oro por mis hijos y mi casa</h3>
+        <p>Oraciones y Salmos para cubrir a tus hijos, tus nietos y tu hogar, y pedir que estén bajo el amparo del Altísimo. Puedes leer en voz alta y orar con el nombre de cada uno.</p>
+      </article>
+      <article class="m">
+        <span class="when">Por la noche</span>
+        <h3>Antes de dormir</h3>
+        <p>El Salmo 91 y oraciones de la noche para entregar las preocupaciones del día, soltar los miedos y descansar en paz. Si prefieres, la app te lo lee en voz alta.</p>
+      </article>
+      <article class="m night">
+        <span class="when"><b>3:00</b> – <b>5:00</b></span>
+        <h3>Si te despiertas entre las 3 y las 5 de la mañana</h3>
+        <p>Una oración y un Salmo para ese momento en que el corazón se despierta con dudas o angustia. Respira, lee y deja que la Palabra te acompañe hasta que vuelva el sueño.</p>
+      </article>
+      <article class="m ps91">
+        <span class="when">Gratis en la app</span>
+        <h3>Salmo 91: la protección de Dios</h3>
+        <blockquote>«El que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente.»<cite>Salmo 91:1, RVR1909</cite></blockquote>
+        <p>Lee el Salmo 91 completo, versículo por versículo, con una explicación sencilla y lo que significa para tu vida.</p>
+      </article>
+      <article class="m wide">
+        <span class="when">Trabajo y provisión</span>
+        <h3>Cuando las preocupaciones te quitan la paz</h3>
+        <p>Oraciones para entregar a Dios las cargas de trabajo, provisión y dinero, y pedir sabiduría y paz para tu familia.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2>Tu tiempo con Dios, en tres pasos</h2>
     <p class="intro">Pensada para quien quiere leer la Biblia todos los días y no siempre tiene tiempo o no sabe por dónde empezar.</p>
     <ol class="steps">
-      <li><b>Elige tu momento</b><p>Toca lo que estás viviendo hoy o abre el versículo del día.</p></li>
-      <li><b>Lee y entiende</b><p>Cada versículo viene con una explicación sencilla y lo que significa para tu vida.</p></li>
-      <li><b>Ora y escucha</b><p>Termina con una oración. Si prefieres, la app te la lee en voz alta.</p></li>
+      <li><b>Elige tu momento</b><p>Toca lo que estás viviendo hoy.</p></li>
+      <li><b>Lee y entiende</b><p>Cada versículo viene con una explicación sencilla.</p></li>
+      <li><b>Ora y escucha</b><p>Termina con una oración, que puedes escuchar en voz alta.</p></li>
     </ol>
   </div>
 </section>
@@ -242,8 +348,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap free">
     <div>
       <h2>Lo que recibes gratis</h2>
-      <p class="intro" style="margin-bottom:28px">Descargas, abres y empiezas. No pedimos tarjeta ni correo para usarla.</p>
-      <a class="cta" href="app/" data-cta>Descargar la app gratis</a>
+      <p class="intro" style="margin-bottom:12px"><b class="keep">La Palabra de Dios sigue siendo gratis.</b> Abres la app y empiezas. No pedimos tarjeta ni correo para usar la parte gratuita.</p>
+      <a class="cta" href="app/" data-cta>Empezar gratis</a>
     </div>
     <div class="freebox">
       <h3>Gratis para siempre</h3>
@@ -254,12 +360,72 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Un versículo nuevo cada día</li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Audio y letra grande</li>
       </ul>
-      <p class="note">Si quieres más, dentro de la app puedes abrir los 150 Salmos, todas las oraciones y los 30 días del plan.</p>
+      <p class="note">Esta parte no vence. Si un día quieres más, abajo te explicamos el Plan Completo.</p>
     </div>
   </div>
 </section>
 
-<section class="band paper">
+<section class="band ink plan" id="plan" aria-labelledby="t-plan">
+  <div class="wrap plangrid">
+    <div>
+      <h2 id="t-plan">Oraciones y Salmos para cubrir a tu familia</h2>
+      <p class="intro">Abre el contenido completo cuando quieras más. Un solo pago, acceso para siempre.</p>
+      <ul class="ticks light">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Oraciones para tus hijos, tu familia y tu hogar</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Oraciones para dormir en paz y para la madrugada</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Los 150 Salmos explicados versículo por versículo</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>195 oraciones para cada momento de tu vida</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Los 30 días del plan Conexión Vital</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Escucha cada Salmo y oración en voz alta</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Funciona sin internet una vez instalada</li>
+      </ul>
+    </div>
+    <div class="pricecard">
+      <span class="pk">Plan Completo</span>
+      <div class="pv">US$ 9,90 <small>· Pago único</small></div>
+      <p class="local" id="local" hidden></p>
+      <p class="pn">El precio aproximado en tu moneda aparece antes de pagar.</p>
+      <a class="cta" href="app/#plan" data-cta>Quiero el Plan Completo</a>
+      <p class="pg">Acceso para siempre. Garantía de 7 días: si no te gusta, te devolvemos tu dinero.</p>
+      <a class="act" href="app/#activar">¿Ya compraste? Activa tu acceso</a>
+    </div>
+  </div>
+</section>
+
+<section class="band paper objs" aria-labelledby="t-objs">
+  <div class="wrap">
+    <h2 id="t-objs">Tus preguntas, con sinceridad</h2>
+    <div class="ogrid">
+      <article class="o key">
+        <h3>«La Palabra de Dios debe ser gratis»</h3>
+        <p><b>La Palabra de Dios sigue siendo gratis.</b> En Palabra con Poder puedes leer gratis, para siempre, 7 Salmos completos explicados (incluido el Salmo 91), una oración para cada situación y el versículo del día, sin tarjeta ni correo. Lo que es de pago es el contenido completo: los 150 Salmos explicados, las 195 oraciones y el plan de 30 días. Tu pago único ayuda a mantener la app y a que la parte gratuita siga siendo gratis.</p>
+      </article>
+      <article class="o key pay">
+        <h3>Paga con el medio de pago de tu país</h3>
+        <p>El pago se hace en una página segura de Hotmart, que ofrece los medios de pago principales de cada país: tarjeta y opciones locales como bancos y pagos en efectivo o tienda, según tu país. El precio se muestra aproximado en tu moneda antes de pagar.</p>
+        <ul class="ways" aria-label="Medios de pago">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Banco o transferencia</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5l1.5-4.5h13L20 9.5M4 9.5h16v10H4zM9 19.5v-5h6v5"/></svg>Efectivo o tienda</li>
+        </ul>
+      </article>
+      <article class="o"><h3>«No todas tenemos para pagar por tarjeta»</h3><p>No necesitas tarjeta. Según tu país, puedes pagar por transferencia, en un banco o en una tienda.</p></article>
+      <article class="o"><h3>«Ya tengo la Biblia y YouTube gratis»</h3><p>La Biblia y YouTube siguen ahí. Palabra con Poder te ahorra buscar: en un toque eliges lo que sientes y encuentras el Salmo y la oración de ese momento, explicados con palabras sencillas, con letra grande y audio.</p></article>
+      <article class="o"><h3>«No sé instalar / no está en la tienda de apps»</h3><p>No tienes que buscarla en ninguna tienda. Tocas el botón, se abre en el navegador y la agregas a la pantalla de inicio de tu celular.</p></article>
+      <article class="o"><h3>«Ya oré y nada cambia»</h3><p>A veces oramos y sentimos que nada se mueve. Palabra con Poder no promete milagros. Te acompaña cada día con una Palabra y una oración para que no ores sola y puedas descansar en Dios, aunque no lo sientas.</p></article>
+      <article class="o"><h3>«¿Me van a cobrar más después?»</h3><p>No. Es un pago único, sin mensualidades, y el acceso es para siempre. Si no te gusta, tienes 7 días de garantía.</p></article>
+      <article class="o"><h3>«¿Es católico o evangélico?»</h3><p>Palabra con Poder usa Salmos y oraciones basados en la Biblia, con el texto de la Reina-Valera 1909. Está pensada para cualquier persona que quiera orar y acercarse a Dios.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Prova social: só com depoimento real aprovado pelo Douggg. Enquanto não houver, a seção fica desligada.
+<section class="band testimonials">
+  <div class="wrap"><h2>…</h2>[INSERIR DEPOIMENTO REAL]</div>
+</section>
+-->
+
+<section class="band">
   <div class="wrap">
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
@@ -268,6 +434,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <details><summary>¿Qué Biblia usa?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>El texto de los Salmos es de la Reina-Valera 1909, la versión clásica que muchas iglesias de habla hispana leyeron por generaciones.</p></details>
       <details><summary>¿Necesito saber mucho de la Biblia?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Cada versículo viene explicado con palabras sencillas y con una aplicación para tu vida. Sirve tanto si estás empezando como si ya lees la Biblia hace años.</p></details>
       <details><summary>¿Funciona sin internet?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. Una vez instalada, puedes leer aunque no tengas señal.</p></details>
+    
+      <details><summary>¿Por qué hay una parte de pago si la Palabra de Dios es gratis?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>La parte gratuita no vence: 7 Salmos completos explicados, una oración por situación y el versículo del día. El Plan Completo es un pago único que abre los 150 Salmos, las 195 oraciones y el plan de 30 días, y ayuda a mantener la app.</p></details>
+      <details><summary>¿Qué medios de pago aceptan?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>El pago se hace con Hotmart, que ofrece los medios de pago principales de cada país: tarjeta y opciones locales, según tu país.</p></details>
+      <details><summary>¿Es un pago mensual?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Es un pago único y el acceso es para siempre.</p></details>
+      <details><summary>¿Tengo garantía?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí, 7 días. Si no te gusta, te devolvemos tu dinero.</p></details>
+      <details><summary>¿Sirve si tengo poca experiencia con el celular?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. La letra es grande, los botones son claros y puedes escuchar las oraciones en voz alta.</p></details>
+      <details><summary>¿Puedo compartir las oraciones por WhatsApp?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Hay un versículo del día en imagen, listo para enviar por WhatsApp.</p></details>
     </div>
   </div>
 </section>
@@ -276,20 +449,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <blockquote>Alzaré mis ojos a los montes, de donde vendrá mi socorro.</blockquote>
     <p class="ref">Salmo 121:1</p>
-    <h2>Empieza hoy tu tiempo con Dios</h2>
-    <p class="intro" style="margin:0 auto 32px">Toma un minuto. Abre la app y elige lo que estás viviendo.</p>
-    <a class="cta" href="app/" data-cta>Descargar la app gratis</a>
+    <h2>Hoy puedes orar por tu familia</h2>
+    <p class="intro" style="margin:0 auto 32px">Toma un minuto. Abre la app, elige lo que estás viviendo y ora con el Salmo de ese momento.</p>
+    <div class="finalbtns"><a class="cta" href="app/" data-cta>Abrir la app gratis</a><a class="ghost" href="#plan">Ver el Plan Completo</a></div>
   </div>
 </section>
 
 <footer><div class="wrap"><span>Palabra con Poder · @palabraconpoderr</span><span>Texto bíblico: Reina-Valera 1909, dominio público.</span></div></footer>
 
-<div class="sticky" id="sticky"><a class="cta" href="app/" data-cta>Descargar la app gratis</a></div>
+<div class="sticky" id="sticky"><a class="cta" href="app/" data-cta>Abrir la app gratis</a></div>
 
 <script>
 (()=>{
   const st=document.getElementById('sticky'),hero=document.querySelector('.hero .cta');
   if('IntersectionObserver' in window&&hero){new IntersectionObserver(([e])=>st.classList.toggle('on',!e.isIntersecting)).observe(hero)}
+})();
+
+(()=>{
+  const el=document.getElementById('local'); if(!el||!window.fetch)return;
+  fetch('/api/precio/').then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.rate||j.currency==='USD')return;
+    const v=9.9*j.rate, dec=['BRL','PEN','EUR','USD'].includes(j.currency)?2:0;
+    const t=new Intl.NumberFormat('es',{style:'currency',currency:j.currency,maximumFractionDigits:dec,minimumFractionDigits:dec}).format(v);
+    el.textContent='En tu moneda: aprox. '+t; el.hidden=false;
+  }).catch(()=>{});
 })();
 </script>
 </body>

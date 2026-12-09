@@ -285,10 +285,12 @@ const I={
 const FREE_PS=[1,23,27,46,51,91,121];
 const PEND_PS=[1,4,16,19,23,27,32,34,37,40,46,51,62,73,84,90,91,103,121,139,145];
 const MOODS=[
+ {id:'hijos',t:'Oro por mis hijos',ps:[127,128,78,112],cat:'hijos'},
+ {id:'familia',t:'Oro por mi familia',ps:[127,128,133,101],cat:'familia'},
  {id:'ansiedad',t:'Siento ansiedad o miedo',ps:[23,91,27,46,56,34],cat:'ansiedad'},
  {id:'paz',t:'Necesito paz',ps:[4,62,131,29,116],cat:'paz'},
- {id:'familia',t:'Oro por mi familia',ps:[127,128,133,101],cat:'familia'},
- {id:'hijos',t:'Oro por mis hijos',ps:[127,128,78,112],cat:'hijos'},
+ // madrugada: salmos da noite e da vigília + categoria própria de orações (De madrugada)
+ {id:'madrugada',t:'Me despierto de madrugada',ps:[63,4,3,121,77,91],cat:'madrugada'},
  {id:'pareja',t:'Mi matrimonio',ps:[128,133,85,45],cat:'pareja'},
  {id:'trabajo',t:'Trabajo y provisión',ps:[37,90,127,112,23],cat:'trabajo'},
  {id:'decisiones',t:'Tengo que tomar una decisión',ps:[25,32,143,119],cat:'decisiones'},
@@ -301,7 +303,7 @@ const VOD=[[23,1],[91,1],[46,1],[121,2],[27,1],[34,18],[37,5],[55,22],[56,3],[62
 /* ===== CONFIGURAÇÃO (edite aqui) ===== */
 const CONFIG={
   // Preços em dólar (o mesmo valor cadastrado na Hotmart). O app mostra o equivalente na moeda do visitante.
-  price:{plan:9.90, planFrom:27, upsell:19.90, upsellFrom:37, downsell:10.90},
+  price:{plan:9.90, upsell:19.90, downsell:10.90},  // sem preço riscado: só valores reais
   checkout:'https://pay.hotmart.com/M108596976H?off=67l5ept2',          // link do checkout Hotmart do Plano Completo
   upsell:'https://pay.hotmart.com/X108597288O?off=etl2khpe',            // link do checkout da Biblioteca de Estudo (upsell, US$ 19,90)
   downsell:'https://pay.hotmart.com/X108597288O?off=po3o4qm3',          // link do checkout da Biblioteca com desconto (downsell, US$ 10,90)
@@ -316,6 +318,7 @@ function checkActivation(){const k=location.hash.slice(1);const m=CONFIG.activar
 window.__activated=checkActivation();
 const ASK_EMAIL=['#activar','#acceso-3f385a2a','#biblioteca-1e145dbf'].includes(location.hash);
 if(ASK_EMAIL)history.replaceState(null,'',location.pathname);
+const ASK_PLAN=location.hash==='#plan'; if(ASK_PLAN)history.replaceState(null,'',location.pathname);
 window.addEventListener('hashchange',()=>{if(checkActivation())location.reload()});
 let D={}, S={
   mode:DEMO?'free':store.get('mode','free'), tab:'hoy', stack:[], done:store.get('done',[]),
@@ -393,7 +396,7 @@ function vHome(){
     h+=`<div class="sect"><h3>Tus favoritos</h3><div class="list">${S.favs.slice(-4).reverse().map(favItem).join('')}</div></div>`;
   }
   if(!paid()&&!pending()&&!DEMO){
-    h+=`<div class="unlock"><b>Estás usando la versión gratuita</b><p>Tienes 7 salmos completos, una oración por cada situación y los primeros 3 días del plan. Con el plan completo abres los 150 Salmos, 188 oraciones y los 30 días.</p><button class="btn" data-act="paywall">Ver el plan completo</button><button class="btn ghost" data-act="activate" style="margin-top:6px">¿Ya compraste? Activa tu acceso</button></div>`;
+    h+=`<div class="unlock"><b>Estás usando la versión gratuita</b><p>Tienes 7 salmos completos, una oración por cada situación y los primeros 3 días del plan. Con el plan completo abres los 150 Salmos, 195 oraciones y los 30 días.</p><button class="btn" data-act="paywall">Ver el plan completo</button><button class="btn ghost" data-act="activate" style="margin-top:6px">¿Ya compraste? Activa tu acceso</button></div>`;
   } else {
     const ks=['biblioteca','finanzas','ninos'].filter(k=>!(BAN[k].upsell&&hasUpsell())&&!S.hidden[k+'h']);
     if(ks.length)h+=`<div class="adtag">Recomendado para ti</div><div class="banners">${ks.map(k=>bannerHTML(k,'h')).join('')}</div>`;
@@ -410,7 +413,7 @@ function psRow(n){const p=P(n);return `<button class="item" data-act="psalm" dat
 function prRow(p){return `<button class="item" data-act="prayer" data-id="${p.id}"><div class="t"><b>${esc(p.title.replace(/^Oración (para|por|de) /,'').replace(/^./,c=>c.toUpperCase()))}</b><small>${esc(D.prayers.cats[p.cat])}</small></div>${prFree(p)?(paid()?'':'<span class="free">Gratis</span>'):`<span class="lock">${I.lock}</span>`}</button>`}
 function vMood(id){
   const m=MOODS.find(x=>x.id===id);
-  const prs=m.cat?D.prayers.items.filter(p=>p.cat===m.cat):[];
+  const prs=m.pr?m.pr.map(id=>D.prayers.items.find(p=>p.id===id)).filter(Boolean):(m.cat?D.prayers.items.filter(p=>p.cat===m.cat):[]);
   prs.sort((a,b)=>prFree(b)-prFree(a));
   return top(m.t)+`<div class="sect" style="margin-top:6px"><h3>Salmos para este momento</h3><div class="list">${m.ps.map(psRow).join('')}</div></div>`+
    (prs.length?`<div class="sect"><h3>Oraciones</h3><div class="list">${prs.slice(0,8).map(prRow).join('')}</div>${prs.length>8?`<div class="pad" style="margin-top:10px"><button class="btn ghost" data-act="cat" data-c="${m.cat}">Ver las ${prs.length} oraciones</button></div>`:''}</div>`:'');
@@ -587,10 +590,10 @@ function pendingSheet(){
 function paywall(){
   track('ViewContent',{content_name:'Plan Completo',content_ids:['plan'],value:CONFIG.price.plan,currency:'USD'});
   if(pending()){pendingSheet();return}
-  sheet(`<h2>Abre todos los Salmos y oraciones</h2><p class="sub">Todo lo que necesitas para orar y entender la Palabra, en tu celular.</p>
-  <ul class="ticks">${['Los 150 Salmos explicados versículo por versículo','188 oraciones para cada momento de tu vida','Los 30 días del plan Conexión Vital','Escucha cada salmo y oración en voz alta','Funciona sin internet una vez instalado'].map(t=>`<li>${I.tick}<span>${t}</span></li>`).join('')}</ul>
-  <div class="price"><b>${money(CONFIG.price.plan)}</b><s>${money(CONFIG.price.planFrom)}</s><span>Pago único</span></div>${fxNote(CONFIG.price.plan)}
-  <button class="btn lamp" data-act="buy">Desbloquear por ${money(CONFIG.price.plan)}</button>
+  sheet(`<h2>Oraciones y Salmos para cubrir a tu familia</h2><p class="sub">Abre el contenido completo cuando quieras más. Un solo pago, acceso para siempre.</p>
+  <ul class="ticks">${['Oraciones para tus hijos, tu familia y tu hogar','Oraciones para dormir en paz y para la madrugada','Los 150 Salmos explicados versículo por versículo','195 oraciones para cada momento de tu vida','Los 30 días del plan Conexión Vital','Escucha cada Salmo y oración en voz alta','Funciona sin internet una vez instalada'].map(t=>`<li>${I.tick}<span>${t}</span></li>`).join('')}</ul>
+  <div class="price"><b>${money(CONFIG.price.plan)}</b><span>Pago único</span></div>${fxNote(CONFIG.price.plan)}
+  <button class="btn lamp" data-act="buy">Quiero el Plan Completo</button>
   <p class="fine">Acceso para siempre. Garantía de 7 días: si no te gusta, te devolvemos tu dinero.</p>
   <button class="btn ghost" data-act="activate" style="margin-top:4px">¿Ya compraste? Activa tu acceso</button>`);
 }
@@ -599,20 +602,20 @@ function bibOffer(){
   if(!paid()){paywall();return}
   sheet(`<h2>Biblioteca de Estudio Bíblico</h2><p class="sub">Entiende los Evangelios y Proverbios como nunca antes, con la misma explicación clara de los Salmos.</p>
   <ul class="ticks">${BIB_TICKS.map(t=>`<li>${I.tick}<span>${t}</span></li>`).join('')}</ul>
-  <div class="price"><b>${money(CONFIG.price.upsell)}</b><s>${money(CONFIG.price.upsellFrom)}</s><span>Pago único</span></div>${fxNote(CONFIG.price.upsell)}
+  <div class="price"><b>${money(CONFIG.price.upsell)}</b><span>Pago único</span></div>${fxNote(CONFIG.price.upsell)}
   <button class="btn lamp" data-act="upsell-yes">Agregar a mi plan</button>`);
 }
 function downsell(){
-  sheet(`<h2>Espera: tu última oportunidad</h2><p class="sub">Entendemos que el momento cuenta. Llévate la Biblioteca de Estudio Bíblico completa con un precio especial, solo ahora.</p>
+  sheet(`<h2>¿Quieres agregar la Biblioteca de Estudio Bíblico?</h2><p class="sub">Puedes llevarla completa por un valor menor, con un solo pago.</p>
   <ul class="ticks">${BIB_TICKS.map(t=>`<li>${I.tick}<span>${t}</span></li>`).join('')}</ul>
-  <div class="price"><b>${money(CONFIG.price.downsell)}</b><s>${money(CONFIG.price.upsell)}</s><span>Precio especial</span></div>${fxNote(CONFIG.price.downsell)}
+  <div class="price"><b>${money(CONFIG.price.downsell)}</b><span>Pago único</span></div>${fxNote(CONFIG.price.downsell)}
   <button class="btn lamp" data-act="downsell-yes">Sí, la quiero por ${money(CONFIG.price.downsell)}</button><button class="btn ghost" data-act="downsell-no" style="margin-top:6px">No, gracias</button>`);
 }
 function upsell(){
   sheet(`<div class="okmark">${I.tick}</div><h2>¡Listo! Tu plan completo está activo</h2><p class="sub">Ya puedes leer los 150 Salmos y todas las oraciones.</p>
-  <div class="oto"><div class="tag">Oferta solo para hoy</div><h2 style="font-size:22px;margin-top:6px">Biblioteca de Estudio Bíblico</h2>
+  <div class="oto"><h2 style="font-size:22px;margin-top:0">Biblioteca de Estudio Bíblico</h2>
    <ul class="ticks" style="margin-bottom:10px">${BIB_TICKS.map(t=>`<li>${I.tick}<span>${t}</span></li>`).join('')}</ul>
-   <div class="price" style="margin:0"><b>${money(CONFIG.price.upsell)}</b><s>${money(CONFIG.price.upsellFrom)}</s></div>${fxNote(CONFIG.price.upsell)}</div>
+   <div class="price" style="margin:0"><b>${money(CONFIG.price.upsell)}</b><span>Pago único</span></div>${fxNote(CONFIG.price.upsell)}</div>
   <button class="btn lamp" data-act="upsell-yes">Agregar a mi plan</button><button class="btn ghost" data-act="upsell-no" style="margin-top:6px">No, gracias</button>`);
 }
 async function share(){
@@ -796,6 +799,7 @@ Promise.all(['psalms','prayers','plan30'].map(f=>fetch('data/'+f+'.json').then(r
   const cnt={};pr.items.forEach(p=>{if(!firstOfCat[p.cat])firstOfCat[p.cat]=p.id;cnt[p.cat]=(cnt[p.cat]||0);rankInCat[p.id]=cnt[p.cat]++});
   render(true);
   if(ASK_EMAIL&&!DEMO)setTimeout(()=>activateSheet(),300);
+  if(ASK_PLAN&&!DEMO&&!PREVIEW)setTimeout(()=>{if(!paid())paywall()},400);
   // Lead: primeira vez que a pessoa abre o app neste aparelho
   try{if(!DEMO&&!PREVIEW&&!localStorage.getItem('pcp_lead')){track('Lead',{content_name:'App Palabra con Poder'});localStorage.setItem('pcp_lead','1')}}catch(e){}
   if(!DEMO&&S.email)syncAccess();
