@@ -2,7 +2,7 @@
 // GET /api/ab/?t=oferta-h1           -> sorteia em rodízio (1, 2, 3, 1, 2, 3...) e conta a visita
 // GET /api/ab/?t=oferta-h1&ev=click&v=2 -> conta um clique no botão de compra
 // GET /api/ab/?stats=oferta-h1       -> resultado do teste (visitas, cliques e vendas por headline)
-// As vendas chegam pelo webhook da Hotmart (parâmetro xcod=hl1/hl2/hl3 no link do checkout).
+// As vendas chegam pelo webhook da Hotmart (parâmetro src=hl1/hl2/hl3 no link do checkout).
 const { redis } = require('./_lib/store');
 const TESTS = { 'oferta-h1': 3 };
 

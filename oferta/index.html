@@ -401,14 +401,14 @@ footer p{margin:4px 0}
     $('hh').textContent=pad(Math.floor(r/36e5)); $('mm').textContent=pad(Math.floor(r%36e5/6e4)); $('ss').textContent=pad(Math.floor(r%6e4/1e3));
     if(r<=0){precos();clearInterval(iv)}
   }
-  // teste A/B: as 3 headlines (o link do checkout leva xcod=hl1/hl2/hl3 para a venda cair na headline certa)
+  // teste A/B: as 3 headlines (o link do checkout leva src=hl1/hl2/hl3 para a venda cair na headline certa; xcod e sck são da UTMify)
   const HEADLINES={
     1:'Para la madre que <span class="a">ora por sus hijos</span> y ya no sabe qué más decirle a Dios',
     2:'<span class="a">Tus hijos lejos</span> y tu corazón en la mano: esta es la oración para ese momento',
     3:'Pon a tu familia <span class="a">bajo el amparo del Altísimo</span>, cada día, desde tu celular'
   };
   let AB=0;
-  const comAB=l=>(AB&&l&&l.indexOf('http')===0)?l+(l.includes('?')?'&':'?')+'xcod=hl'+AB:l;
+  const comAB=l=>(AB&&l&&l.indexOf('http')===0)?l+(l.includes('?')?'&':'?')+'src=hl'+AB:l;
   function mostraH1(v){
     const h=$('h1'); const b=h.querySelector('.b');
     h.innerHTML=HEADLINES[v||2]; h.appendChild(b); h.classList.remove('ab-wait');
