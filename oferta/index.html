@@ -26,6 +26,14 @@
   add('https://cdn.utmify.com.br/scripts/utms/latest.js',['data-utmify-prevent-subids']);
 })();
 </script>
+<script>
+/* Teste A/B da headline: cada visitante novo recebe a próxima da fila (1, 2, 3, 1, 2, 3...) e fica com ela */
+window.PCP_AB=(function(){var k='pcp_ab_h1',v=0;try{v=+localStorage.getItem(k)||0}catch(e){}
+  if(v)return Promise.resolve(v);
+  if(location.protocol!=='https:')return Promise.resolve(0);
+  return fetch('/api/ab/?t=oferta-h1',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var x=j&&+j.v||0;if(x){try{localStorage.setItem(k,x)}catch(e){}}return x}).catch(function(){return 0});
+})();
+</script>
 <style>
 :root{
   --mist:#EEF1F5; --paper:#FFFFFF; --ink:#1D2A3B; --ink2:#4A5868; --ink3:#6B7787;
@@ -60,7 +68,9 @@ h2 em{font-style:normal;color:var(--lampdeep)}
 .proof{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:14px;font-weight:700;letter-spacing:.02em;margin-bottom:22px}
 .proof img{width:30px;height:30px;border-radius:8px}
 .proof .stars{color:var(--lamp);letter-spacing:1px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,9vw,58px);line-height:1.06;margin:0 0 18px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,7.8vw,50px);line-height:1.1;margin:0 auto 18px;max-width:17ch;text-wrap:balance}
+.hero h1.ab-wait{visibility:hidden}
+.hero h1 .b{display:block;margin-top:6px}
 .hero h1 .a{color:var(--lampdeep)}
 .hero h1 .b{color:var(--olive)}
 .hero p.lead{font-size:19px;color:var(--ink2);max-width:40ch;margin:0 auto 8px}
@@ -178,7 +188,7 @@ footer p{margin:4px 0}
 <header class="hero">
   <div class="wrap">
     <div class="proof"><img src="/app/icons/icon-192-v2.png" alt="" width="30" height="30"><span class="stars" aria-hidden="true">★★★★★</span>Reseñas reales de quienes usan la app</div>
-    <h1><span class="a">Los 150 Salmos</span><br>explicados verso a verso<br><span class="a">en tu celular</span><br><span class="b">+ Bonos</span></h1>
+    <h1 id="h1" class="ab-wait"><span class="a">Tus hijos lejos</span> y tu corazón en la mano: esta es la oración para ese momento<span class="b">+ Bonos</span></h1>
     <p class="lead">Para orar por tu familia, dormir en paz y entender lo que lees en la Biblia, sin perder tiempo buscando qué salmo leer ni qué decirle a Dios.</p>
     <img class="shot" src="img/hero.webp" width="720" height="816" alt="La app Palabra con Poder: la pantalla de inicio y el Salmo 91 explicado" fetchpriority="high">
     <a class="btn botao-checkout" href="#precio">Quiero mi acceso →</a>
@@ -375,7 +385,7 @@ footer p{margin:4px 0}
     $('price').textContent=fmtUSD(p.usd);
     const l=local(p.usd); $('loc').hidden=!l; if(l)$('loc').textContent='En tu moneda: aprox. '+l;
     document.querySelectorAll('s[data-usd]').forEach(s=>{const l2=local(+s.dataset.usd);s.textContent=l2||fmtUSD(+s.dataset.usd)});
-    const link=p.link||'#precio';
+    const link=comAB(p.link)||'#precio';
     document.querySelectorAll('.botao-checkout').forEach(a=>{a.href=link});
     if(!ativa()){
       $('timer').classList.add('ended'); $('timer-t').textContent='La oferta especial de hoy terminó. Este es el precio actual:';
@@ -391,6 +401,22 @@ footer p{margin:4px 0}
     $('hh').textContent=pad(Math.floor(r/36e5)); $('mm').textContent=pad(Math.floor(r%36e5/6e4)); $('ss').textContent=pad(Math.floor(r%6e4/1e3));
     if(r<=0){precos();clearInterval(iv)}
   }
+  // teste A/B: as 3 headlines (o link do checkout leva xcod=hl1/hl2/hl3 para a venda cair na headline certa)
+  const HEADLINES={
+    1:'Para la madre que <span class="a">ora por sus hijos</span> y ya no sabe qué más decirle a Dios',
+    2:'<span class="a">Tus hijos lejos</span> y tu corazón en la mano: esta es la oración para ese momento',
+    3:'Pon a tu familia <span class="a">bajo el amparo del Altísimo</span>, cada día, desde tu celular'
+  };
+  let AB=0;
+  const comAB=l=>(AB&&l&&l.indexOf('http')===0)?l+(l.includes('?')?'&':'?')+'xcod=hl'+AB:l;
+  function mostraH1(v){
+    const h=$('h1'); const b=h.querySelector('.b');
+    h.innerHTML=HEADLINES[v||2]; h.appendChild(b); h.classList.remove('ab-wait');
+    if(!ativa())b.hidden=true;
+  }
+  const abTimeout=setTimeout(()=>mostraH1(0),1500);
+  (window.PCP_AB||Promise.resolve(0)).then(v=>{clearTimeout(abTimeout);AB=v||0;mostraH1(AB||(1+Math.floor(Math.random()*3)));precos()});
+
   const iv=setInterval(tick,1000); tick(); precos();
 
   // preço na moeda local (mesma conversão do app, com o câmbio da Hotmart)
@@ -401,8 +427,11 @@ footer p{margin:4px 0}
   document.querySelectorAll('.botao-checkout').forEach(a=>a.addEventListener('click',e=>{
     const p=ativa()?OFERTA:NORMAL; if(!p.link)return;
     e.preventDefault();
-    try{if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Plan Completo + Biblioteca',value:p.usd,currency:'USD'})}catch(_){}
-    setTimeout(()=>{const w=window.open(p.link,'_self');if(!w)location.href=p.link},250);
+    try{if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Plan Completo + Biblioteca',value:p.usd,currency:'USD',headline:'h'+AB})}catch(_){}
+    // conta 1 clique por visitante na headline dele
+    try{if(AB&&!localStorage.getItem('pcp_ab_click')){localStorage.setItem('pcp_ab_click','1');navigator.sendBeacon('/api/ab/?t=oferta-h1&ev=click&v='+AB)}}catch(_){}
+    const link=comAB(p.link);
+    setTimeout(()=>{const w=window.open(link,'_self');if(!w)location.href=link},250);
   }));
 
   // carrosséis

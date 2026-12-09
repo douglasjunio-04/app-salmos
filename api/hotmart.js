@@ -24,6 +24,15 @@ module.exports = async (req, res) => {
   const tx = (d.purchase && d.purchase.transaction) || body.transaction || '';
   const offer = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || body.off || '');
   try { await redis('LPUSH', 'pcp:events', JSON.stringify({ t: Date.now(), event, status, email, prodId, offer, tx })); await redis('LTRIM', 'pcp:events', 0, 499); } catch (e) {}
+  // teste A/B de headline da página /oferta/: o link do checkout leva xcod=hl1/hl2/hl3
+  try {
+    const xcod = String((d.purchase && d.purchase.origin && d.purchase.origin.xcod) || body.xcod || '');
+    const m = /^hl(\d)$/.exec(xcod);
+    const aprovada = [event, status].some(k => ACTIVE.includes(k));
+    if (m && aprovada && tx && await redis('SET', 'pcp:ab:tx:' + tx, '1', 'NX', 'EX', 60 * 60 * 24 * 90)) {
+      await redis('HINCRBY', 'pcp:ab:oferta-h1:sales', m[1] + ':' + (offer || '?'), 1);
+    }
+  } catch (e) {}
   if (!validEmail(email)) return res.status(200).json({ ok: true, ignored: 'sem e-mail' });
   const which = (PRODUCT_BIB && prodId === PRODUCT_BIB) || (!PRODUCT_BIB && /biblioteca/i.test(prodName)) ? 'bib' : (prodId === PRODUCT_APP || !prodId || /palabra|salmo/i.test(prodName)) ? 'app' : null;
   if (!which) return res.status(200).json({ ok: true, ignored: 'outro produto' });
