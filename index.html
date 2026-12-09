@@ -470,7 +470,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   fetch('/api/precio/').then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!j.rate||j.currency==='USD')return;
     const v=9.9*j.rate, dec=['BRL','PEN','EUR','USD'].includes(j.currency)?2:0;
-    const t=new Intl.NumberFormat('es',{style:'currency',currency:j.currency,maximumFractionDigits:dec,minimumFractionDigits:dec}).format(v);
+    let t=new Intl.NumberFormat('es',{style:'currency',currency:j.currency,currencyDisplay:'narrowSymbol',maximumFractionDigits:dec,minimumFractionDigits:dec}).format(v);
+    if(['MXN','COP','CLP','ARS'].includes(j.currency))t+=' '+j.currency; // "$" sozinho confunde com dólar
     el.textContent='En tu moneda: aprox. '+t; el.hidden=false;
   }).catch(()=>{});
 })();
