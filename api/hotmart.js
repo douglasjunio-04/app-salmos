@@ -6,6 +6,8 @@ const ACTIVE = ['PURCHASE_APPROVED', 'PURCHASE_COMPLETE', 'APPROVED', 'COMPLETE'
 const PENDING = ['PURCHASE_BILLET_PRINTED', 'PURCHASE_DELAYED', 'BILLET_PRINTED', 'WAITING_PAYMENT', 'PRINTED_BILLET'];
 const REVOKED = ['PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK', 'PURCHASE_CANCELED', 'REFUNDED', 'CHARGEBACK', 'CANCELED', 'CANCELLED', 'BLOCKED'];
 const EXPIRED = ['PURCHASE_EXPIRED', 'EXPIRED'];
+// ofertas do app que também liberam a Biblioteca (página /oferta/: Plan Completo + Biblioteca)
+const COMBO = String(process.env.HOTMART_OFFERS_COMBO || '5exb2kca').split(',').map(x => x.trim()).filter(Boolean);
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(200).json({ ok: true, info: 'Webhook Palabra con Poder' });
   const body = await readBody(req);
@@ -20,7 +22,8 @@ module.exports = async (req, res) => {
   const prodId = String((d.product && d.product.id) || body.prod || '');
   const prodName = String((d.product && d.product.name) || body.prod_name || '');
   const tx = (d.purchase && d.purchase.transaction) || body.transaction || '';
-  try { await redis('LPUSH', 'pcp:events', JSON.stringify({ t: Date.now(), event, status, email, prodId, tx })); await redis('LTRIM', 'pcp:events', 0, 499); } catch (e) {}
+  const offer = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || body.off || '');
+  try { await redis('LPUSH', 'pcp:events', JSON.stringify({ t: Date.now(), event, status, email, prodId, offer, tx })); await redis('LTRIM', 'pcp:events', 0, 499); } catch (e) {}
   if (!validEmail(email)) return res.status(200).json({ ok: true, ignored: 'sem e-mail' });
   const which = (PRODUCT_BIB && prodId === PRODUCT_BIB) || (!PRODUCT_BIB && /biblioteca/i.test(prodName)) ? 'bib' : (prodId === PRODUCT_APP || !prodId || /palabra|salmo/i.test(prodName)) ? 'app' : null;
   if (!which) return res.status(200).json({ ok: true, ignored: 'outro produto' });
@@ -32,10 +35,18 @@ module.exports = async (req, res) => {
   else if (key.some(k => EXPIRED.includes(k))) next = 'expired';
   if (!next) return res.status(200).json({ ok: true, ignored: event || status });
   const buyer = (await getBuyer(email)) || {};
-  const cur = buyer[which] && buyer[which].status;
-  // pendente ou expirado nunca rebaixam uma compra já aprovada
-  if ((next === 'pending' || next === 'expired') && cur === 'active') return res.status(200).json({ ok: true, kept: 'active' });
-  buyer[which] = { status: next, tx, at: Date.now(), event: event || status };
+  const combo = which === 'app' && COMBO.includes(offer);
+  const targets = combo ? ['app', 'bib'] : [which];
+  const result = {};
+  for (const t of targets) {
+    const cur = buyer[t] && buyer[t].status;
+    // pendente ou expirado nunca rebaixam uma compra já aprovada
+    if ((next === 'pending' || next === 'expired') && cur === 'active') { result[t] = 'kept-active'; continue; }
+    // a Biblioteca já ativa por outra compra fica ligada àquela compra (nem o combo sobrescreve, nem o reembolso do combo tira)
+    if (t === 'bib' && combo && buyer.bib && buyer.bib.tx && buyer.bib.tx !== tx && (cur === 'active' || next === 'revoked')) { result[t] = 'kept-separate'; continue; }
+    buyer[t] = { status: next, tx, at: Date.now(), event: event || status, offer };
+    result[t] = next;
+  }
   await setBuyer(email, buyer);
-  res.status(200).json({ ok: true, email, [which]: next });
+  res.status(200).json({ ok: true, email, ...result });
 };
